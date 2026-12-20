@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a17">
+  <title>Анкета — Тренерский план</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">Ф</span> ТРЕНЕРСКИЙ ПЛАН</a><a class="about-link" href="index.html">На главную <span>↖</span></a></header>
+  <main><section class="planner" id="planner">
+    <div class="section-heading"><div><p class="eyebrow">НАСТРОЙКА ПЛАНА · ШАГ 01</p><h2>Расскажи о себе</h2></div><p class="step">ШАГ 01 <span>—</span> 02</p></div>
+    <form id="plan-form">
+      <div class="form-grid">
+        <label class="field"><span>ТВОЯ ЦЕЛЬ</span><select id="goal" required><option value="general">Улучшить общую форму</option><option value="strength">Развить силу</option><option value="endurance">Развить выносливость</option><option value="weight">Похудеть</option><option value="health">Поддерживать здоровье</option><option value="other">Другое / больше двигаться</option></select></label>
+        <label class="field"><span>КАК ЧАСТО ТЫ ЗАНИМАЕШЬСЯ</span><select id="level" required><option value="beginner">Не занимаюсь, хочу начать</option><option value="sometimes">Иногда</option><option value="regular">Регулярно, несколько раз в неделю</option></select></label>
+        <label class="field"><span>ВОЗРАСТНАЯ ГРУППА</span><select id="age"><option value="under18">До 18 лет</option><option value="18-30">18–30 лет</option><option value="31-45">31–45 лет</option><option value="over45">Старше 45 лет</option></select></label>
+        <label class="field"><span>ГДЕ ТЫ ЧАЩЕ ТРЕНИРУЕШЬСЯ</span><select id="place"><option value="home">Дома</option><option value="outdoors">На улице</option><option value="gym">В спортивном зале</option><option value="other">В другом месте</option></select></label>
+        <label class="field"><span>СКОЛЬКО ВРЕМЕНИ В НЕДЕЛЮ</span><select id="weekly-time"><option value="under1">Менее 1 часа</option><option value="1-2">1–2 часа</option><option value="3-4">3–4 часа</option><option value="over4">Более 4 часов</option></select></label>
+        <fieldset class="days equipment"><legend>КАКОЕ ОБОРУДОВАНИЕ ЕСТЬ? МОЖНО ВЫБРАТЬ НЕСКОЛЬКО</legend><div class="day-options inventory-options">
+          <label><input type="checkbox" name="equipment" value="Турник"><span>ТУРНИК</span></label><label><input type="checkbox" name="equipment" value="Гантели"><span>ГАНТЕЛИ</span></label><label><input type="checkbox" name="equipment" value="Коврик"><span>КОВРИК</span></label><label><input type="checkbox" name="equipment" value="Эспандер"><span>ЭСПАНДЕР</span></label><label><input type="checkbox" name="equipment" value="Фитнес-резинки"><span>ФИТНЕС-РЕЗИНКИ</span></label><label><input type="checkbox" name="equipment" value="Скакалка"><span>СКАКАЛКА</span></label><label><input type="checkbox" name="equipment" value="Фитбол"><span>ФИТБОЛ</span></label><label><input type="checkbox" name="equipment" value="Степ-платформа"><span>СТЕП-ПЛАТФОРМА</span></label><label><input type="checkbox" name="equipment" value="Скамья"><span>СКАМЬЯ</span></label><label><input type="checkbox" name="equipment" value="Штанга"><span>ШТАНГА</span></label><label><input type="checkbox" name="equipment" value="Гири"><span>ГИРИ</span></label><label><input type="checkbox" name="equipment" value="Тренажёры"><span>ТРЕНАЖЁРЫ</span></label><label><input type="checkbox" name="equipment" value="Велотренажёр"><span>ВЕЛОТРЕНАЖЁР</span></label><label><input type="checkbox" name="equipment" value="Беговая дорожка"><span>БЕГОВАЯ ДОРОЖКА</span></label><label><input type="checkbox" name="equipment" value="Медбол"><span>МЕДБОЛ</span></label><label><input type="checkbox" name="equipment" value="Ничего"><span>НЕТ ИНВЕНТАРЯ</span></label>
+        </div></fieldset>
+        <label class="field"><span>ОГРАНИЧЕНИЯ ПО ЗДОРОВЬЮ</span><select id="health"><option value="unsure">Затрудняюсь ответить</option><option value="no">Нет</option><option value="yes">Да</option></select></label>
+        <fieldset class="days"><legend>ВЫБЕРИ ДНИ</legend><div class="day-options"><label><input type="checkbox" name="day" value="Понедельник"><span>ПН</span></label><label><input type="checkbox" name="day" value="Вторник" checked><span>ВТ</span></label><label><input type="checkbox" name="day" value="Среда"><span>СР</span></label><label><input type="checkbox" name="day" value="Четверг"><span>ЧТ</span></label><label><input type="checkbox" name="day" value="Пятница"><span>ПТ</span></label><label><input type="checkbox" name="day" value="Суббота" checked><span>СБ</span></label><label><input type="checkbox" name="day" value="Воскресенье"><span>ВС</span></label></div></fieldset>
+      </div>
+      <div class="notice"><span>i</span><p>Не указывай диагноз или другие личные данные. Если у тебя есть ограничения по здоровью, обсуди тренировки со взрослым и специалистом. При боли или плохом самочувствии остановись.</p></div>
+      <button class="submit" type="submit">СОЗДАТЬ ПЛАН <span>↗</span></button>
+    </form>
+  </section></main>
+  <footer><span>ИЛЬДАР ХАМИДУЛИН · 9 «Б»</span><span>ШАГ 1 ИЗ 2</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
