@@ -4,41 +4,53 @@ const resultNote = document.querySelector('#result-note');
 const weekdays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
 
 const library = [
-  { name: 'Ходьба на месте или прогулка', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Иди в темпе, при котором можешь спокойно разговаривать.' },
-  { name: 'Прогулка на свежем воздухе', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health', 'other'], equipment: [], places: ['outdoors'], ages: ['any'], detail: 'Выбери ровный и безопасный маршрут. Темп должен оставаться разговорным.' },
-  { name: 'Приседание к стулу', group: 'strength', goals: ['general', 'strength', 'weight', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Отводи таз назад и слегка касайся стула. Колени направляй в сторону носков.' },
-  { name: 'Отжимание от стены', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Поставь ладони на стену, держи тело ровно и сгибай руки без рывков.' },
-  { name: 'Ягодичный мост', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: ['Коврик'], ages: ['any'], detail: 'Лёжа на спине, согни ноги и плавно подними таз, не прогибая поясницу.' },
-  { name: 'Вытяжение руки и ноги на четвереньках', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: ['Коврик'], ages: ['any'], detail: 'На четвереньках плавно вытягивай противоположные руку и ногу, сохраняя равновесие.' },
-  { name: 'Тяга эспандера или фитнес-резинки', group: 'strength', goals: ['general', 'strength'], equipment: ['Эспандер', 'Фитнес-резинки'], ages: ['any'], detail: 'Закрепи резинку безопасно и тяни к корпусу без рывка. Не используй повреждённую резинку.' },
-  { name: 'Тяга лёгких гантелей', group: 'strength', goals: ['general', 'strength'], equipment: ['Гантели'], ages: ['18-30', '31-45', 'over45'], detail: 'Возьми лёгкий вес, наклонись с ровной спиной и тяни локти назад, сохраняя технику.' },
-  { name: 'Подъём на носки у опоры', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Держась за устойчивую опору, плавно поднимайся на носки и опускайся.' },
-  { name: 'Шаги в сторону', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Делай шаг в сторону и приставляй вторую ногу. Двигайся спокойно, без прыжков.' },
-  { name: 'Шаги на невысокую платформу', group: 'cardio', goals: ['general', 'endurance', 'weight'], equipment: ['Степ-платформа'], ages: ['any'], detail: 'Используй устойчивую невысокую платформу и чередуй ноги. Не торопись.' },
-  { name: 'Спокойное вращение педалей', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health'], equipment: ['Велотренажёр'], ages: ['any'], detail: 'Выбери лёгкое сопротивление и ровный темп. Настрой тренажёр по инструкции.' },
-  { name: 'Ходьба на дорожке', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health'], equipment: ['Беговая дорожка'], ages: ['any'], detail: 'Начни с небольшой скорости и используй страховочный ключ, если он предусмотрен.' },
-  { name: 'Ходьба по залу или лёгкая работа на тренажёре', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health'], equipment: ['Тренажёры'], ages: ['any'], detail: 'Выбери минимальную нагрузку и следуй инструкции на тренажёре.' },
-  { name: 'Лёгкие броски медбола в пол', group: 'strength', goals: ['general', 'strength'], equipment: ['Медбол'], ages: ['18-30', '31-45'], detail: 'Возьми лёгкий мяч, убедись, что рядом нет людей и хрупких предметов. Выполняй плавно.' },
-  { name: 'Подъём лёгкой гири от высокой опоры', group: 'strength', goals: ['strength'], equipment: ['Гири'], ages: ['18-30', '31-45'], detail: 'Используй лёгкую гирю только при уверенной технике; спина остаётся ровной, движение без рывка.' },
-  { name: 'Жим лёгкого грифа от высокой опоры', group: 'strength', goals: ['strength'], equipment: ['Штанга'], ages: ['18-30', '31-45'], detail: 'Выполняй только со взрослым или тренером, лёгким весом и надёжно закреплёнными блинами.' },
-  { name: 'Подъём коленей сидя на фитболе', group: 'strength', goals: ['general', 'health'], equipment: ['Фитбол'], ages: ['18-30', '31-45', 'over45'], detail: 'Сядь на мяч у стены или рядом с опорой и поочерёдно слегка поднимай колени.' },
-  { name: 'Разгибание руки с лёгкой гантелью сидя', group: 'strength', goals: ['strength'], equipment: ['Скамья', 'Гантели'], ages: ['18-30', '31-45', 'over45'], detail: 'Сядь устойчиво, возьми лёгкий вес и выполняй движение медленно, без боли.' },
-  { name: 'Невысокие шаги через скакалку', group: 'cardio', goals: ['endurance', 'weight'], equipment: ['Скакалка'], ages: ['18-30', '31-45'], detail: 'Только на свободной нескользкой поверхности. Начни с коротких интервалов и остановись при дискомфорте.' },
-  { name: 'Вис на турнике с опорой', group: 'strength', goals: ['strength'], equipment: ['Турник'], ages: ['18-30', '31-45'], detail: 'Используй только надёжно закреплённый турник и, если нужно, опору ногами. Не раскачивайся.' },
-  { name: 'Повороты корпуса сидя без веса', group: 'mobility', goals: ['general', 'health', 'other'], equipment: ['Скамья'], ages: ['any'], detail: 'Сядь устойчиво, мягко поворачивай корпус в обе стороны без рывков и боли.' }
+  { name: 'Быстрая ходьба', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Иди энергично, но так, чтобы можно было говорить короткими фразами.' },
+  { name: 'Бег трусцой', group: 'cardio', goals: ['general', 'endurance', 'weight'], equipment: [], ages: ['18-30', '31-45'], places: ['outdoors'], detail: 'Выбери ровную поверхность, начни с лёгкого темпа и чередуй бег с ходьбой.' },
+  { name: 'Ходьба на беговой дорожке с наклоном', group: 'cardio', goals: ['general', 'endurance', 'weight'], equipment: ['Беговая дорожка'], ages: ['18-30', '31-45', 'over45'], detail: 'Установи небольшой наклон и умеренную скорость. Используй страховочный ключ.' },
+  { name: 'Езда на велотренажёре', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health'], equipment: ['Велотренажёр'], ages: ['any'], detail: 'Настрой высоту сиденья, выбери умеренное сопротивление и крути педали ровно.' },
+  { name: 'Эллиптический тренажёр', group: 'cardio', goals: ['general', 'endurance', 'weight', 'health'], equipment: ['Тренажёры'], ages: ['any'], detail: 'Начни с умеренного сопротивления и поддерживай ровный темп.' },
+  { name: 'Прыжки через скакалку', group: 'cardio', goals: ['endurance', 'weight'], equipment: ['Скакалка'], ages: ['18-30', '31-45'], detail: 'Прыгай невысоко на нескользкой свободной площадке. Начни с коротких интервалов.' },
+  { name: 'Шаги на степ-платформу', group: 'cardio', goals: ['general', 'endurance', 'weight'], equipment: ['Степ-платформа'], ages: ['any'], detail: 'Чередуй ноги на устойчивой невысокой платформе, не ускоряйся до потери контроля.' },
+  { name: 'Приседания с собственным весом', group: 'strength', goals: ['general', 'strength', 'weight', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Отводи таз назад, сохраняй ровную спину и направляй колени по линии носков.' },
+  { name: 'Обратные выпады', group: 'strength', goals: ['general', 'strength', 'weight'], equipment: [], ages: ['any'], progressed: true, detail: 'Шагни назад, опусти колено в комфортной амплитуде и оттолкнись передней ногой.' },
+  { name: 'Отжимания от пола', group: 'strength', goals: ['general', 'strength'], equipment: [], ages: ['any'], progressed: true, detail: 'Держи корпус ровно. Если пока трудно, выполняй вариант с колен или от устойчивой опоры.' },
+  { name: 'Отжимания от опоры', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: ['Скамья'], ages: ['any'], detail: 'Поставь руки на устойчивую скамью, держи корпус ровно и опускайся под контролем.' },
+  { name: 'Ягодичный мост', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: ['Коврик'], ages: ['any'], detail: 'Лёжа на спине, подними таз, сожми ягодицы и опустись, не прогибая поясницу.' },
+  { name: 'Ягодичный мост на одной ноге', group: 'strength', goals: ['strength'], equipment: ['Коврик'], ages: ['18-30', '31-45'], detail: 'Поднимай таз, опираясь на одну стопу. Держи таз ровно и чередуй стороны.' },
+  { name: 'Планка на предплечьях', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: ['Коврик'], ages: ['any'], detail: 'Удерживай прямую линию корпуса, не задерживай дыхание; прекращай подход до потери положения.' },
+  { name: 'Боковая планка', group: 'strength', goals: ['strength', 'general'], equipment: ['Коврик'], ages: ['18-30', '31-45'], progressed: true, detail: 'Опирайся на предплечье и колени или стопы, удерживай корпус ровно и поменяй сторону.' },
+  { name: 'Bird-dog (разноимённое вытяжение руки и ноги)', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: ['Коврик'], ages: ['any'], detail: 'На четвереньках вытягивай противоположные руку и ногу, не поворачивая таз.' },
+  { name: 'Подъём на носки стоя', group: 'strength', goals: ['general', 'strength', 'health', 'other'], equipment: [], ages: ['any'], detail: 'Поднимайся на носки и опускайся медленно, при необходимости держись за опору.' },
+  { name: 'Тяга фитнес-резинки к поясу', group: 'strength', goals: ['general', 'strength'], equipment: ['Эспандер', 'Фитнес-резинки'], ages: ['any'], detail: 'Закрепи резинку на устойчивой опоре, тяни локти назад без рывка.' },
+  { name: 'Тяга гантели в наклоне', group: 'strength', goals: ['general', 'strength'], equipment: ['Гантели'], ages: ['18-30', '31-45', 'over45'], progressed: true, detail: 'Возьми умеренный вес, сохрани ровную спину и тяни локоть к тазу.' },
+  { name: 'Жим гантелей лёжа', group: 'strength', goals: ['strength', 'general'], equipment: ['Гантели'], ages: ['18-30', '31-45'], progressed: true, detail: 'Используй лёгкие гантели и опускай их под контролем; желательно присутствие страхующего.' },
+  { name: 'Румынская тяга с гантелями', group: 'strength', goals: ['strength'], equipment: ['Гантели'], ages: ['18-30', '31-45'], progressed: true, detail: 'С небольшим весом отводи таз назад, держи гантели близко к ногам и спину ровно.' },
+  { name: 'Жим от груди в тренажёре', group: 'strength', goals: ['strength', 'general'], equipment: ['Тренажёры'], ages: ['18-30', '31-45', 'over45'], progressed: true, detail: 'Настрой сиденье, начни с лёгкого сопротивления и не блокируй локти.' },
+  { name: 'Тяга верхнего блока к груди', group: 'strength', goals: ['strength', 'general'], equipment: ['Тренажёры'], ages: ['18-30', '31-45', 'over45'], progressed: true, detail: 'Тяни рукоять к верхней части груди, не отклоняйся резко назад и не тяни за голову.' },
+  { name: 'Горизонтальная тяга блока', group: 'strength', goals: ['strength', 'general'], equipment: ['Тренажёры'], ages: ['18-30', '31-45', 'over45'], progressed: true, detail: 'Сиди устойчиво и тяни рукоять к поясу, сводя лопатки без раскачивания.' },
+  { name: 'Приседание «гоблет» с гантелью', group: 'strength', goals: ['strength'], equipment: ['Гантели'], ages: ['18-30', '31-45'], progressed: true, detail: 'Держи лёгкую гантель у груди, приседай в комфортной глубине с ровной спиной.' },
+  { name: 'Становая тяга гири с высокой опоры', group: 'strength', goals: ['strength'], equipment: ['Гири'], ages: ['18-30', '31-45'], progressed: true, detail: 'Поставь гирю на устойчивую высокую опору, отводи таз назад и поднимай без рывка.' },
+  { name: 'Жим гантелей сидя', group: 'strength', goals: ['strength'], equipment: ['Гантели'], ages: ['18-30', '31-45'], progressed: true, detail: 'С лёгкими гантелями выжимай вверх без прогиба в пояснице; прекрати при дискомфорте.' },
+  { name: 'Сгибание рук с гантелями', group: 'strength', goals: ['strength'], equipment: ['Гантели'], ages: ['18-30', '31-45', 'over45'], detail: 'Возьми умеренный вес и сгибай руки без раскачивания корпуса.' },
+  { name: 'Разгибание рук на верхнем блоке', group: 'strength', goals: ['strength'], equipment: ['Тренажёры'], ages: ['18-30', '31-45', 'over45'], detail: 'Прижми локти к корпусу и разгибай руки с лёгким сопротивлением.' },
+  { name: 'Шаги в сторону с фитнес-резинкой', group: 'strength', goals: ['general', 'strength'], equipment: ['Фитнес-резинки'], ages: ['any'], detail: 'Поставь резинку выше колен, слегка согни ноги и делай контролируемые боковые шаги.' },
+  { name: 'Подъём коленей сидя на фитболе', group: 'strength', goals: ['general', 'health'], equipment: ['Фитбол'], ages: ['18-30', '31-45', 'over45'], detail: 'Сядь у стены или рядом с опорой и поочерёдно поднимай колени.' },
+  { name: 'Бросок медбола от груди', group: 'strength', goals: ['strength'], equipment: ['Медбол'], ages: ['18-30', '31-45'], detail: 'Используй лёгкий мяч, свободную стену и контролируемое усилие.' },
+  { name: 'Подтягивания с опорой ногами', group: 'strength', goals: ['strength'], equipment: ['Турник'], ages: ['18-30', '31-45'], detail: 'Используй устойчивую опору ногами и надёжно закреплённый турник, без раскачивания.' },
+  { name: 'Шаги на степ-платформу с отягощением', group: 'strength', goals: ['strength'], equipment: ['Степ-платформа'], ages: ['18-30', '31-45'], progressed: true, detail: 'Начни без веса; при уверенном равновесии можно взять лёгкие гантели.' }
 ];
 
 const goalGroups = {
-  general: ['strength', 'cardio', 'strength', 'mobility'],
-  strength: ['strength', 'strength', 'cardio', 'strength'],
-  endurance: ['cardio', 'cardio', 'strength', 'cardio'],
-  weight: ['cardio', 'strength', 'cardio', 'mobility'],
-  health: ['mobility', 'strength', 'cardio', 'mobility'],
-  other: ['cardio', 'strength', 'mobility', 'cardio']
+  general: ['strength', 'cardio', 'strength', 'strength', 'cardio', 'strength'],
+  strength: ['strength', 'strength', 'strength', 'cardio', 'strength', 'strength'],
+  endurance: ['cardio', 'cardio', 'strength', 'cardio', 'cardio', 'strength'],
+  weight: ['cardio', 'strength', 'cardio', 'strength', 'cardio', 'cardio'],
+  health: ['strength', 'cardio', 'strength', 'cardio', 'strength'],
+  other: ['cardio', 'strength', 'cardio', 'strength', 'strength']
 };
 const timeRules = {
-  under1: { count: 2, minutes: 20 }, '1-2': { count: 2, minutes: 30 },
-  '3-4': { count: 3, minutes: 35 }, over4: { count: 4, minutes: 40 }
+  under1: { count: 2, minutes: 25 }, '1-2': { count: 2, minutes: 40 },
+  '3-4': { count: 3, minutes: 50 }, over4: { count: 4, minutes: 60 }
 };
 const labels = {
   goal: { general: 'Улучшить общую форму', strength: 'Развить силу', endurance: 'Развить выносливость', weight: 'Похудеть', health: 'Поддерживать здоровье', other: 'Другое / больше двигаться' },
@@ -69,9 +81,12 @@ function renderPlan(data) {
 
   const time = timeRules[data.weeklyTime] || timeRules['1-2'];
   const count = Math.min(chosenDays.length, time.count, level === 'beginner' ? 3 : 4);
-  const duration = level === 'beginner' ? Math.min(time.minutes, 25) : time.minutes;
+  const durationLimit = level === 'beginner' ? Math.min(time.minutes, 35) : level === 'sometimes' ? Math.max(25, time.minutes - 5) : time.minutes;
+  const duration = age === 'under18' ? Math.min(durationLimit, 50) : durationLimit;
   const days = chosenDays.slice(0, count);
-  const reps = level === 'beginner' ? '1 подход по 6–8 повторений или до 30 секунд' : level === 'sometimes' ? '1–2 подхода по 8–10 повторений или до 40 секунд' : '2 подхода по 8–12 повторений или до 45 секунд';
+  const exerciseCount = age === 'under18' ? (level === 'beginner' ? 4 : 5) : (level === 'beginner' ? 4 : level === 'sometimes' ? 5 : 6);
+  const reps = level === 'beginner' ? '2 подхода по 8–10 повторений или 20–30 секунд' : level === 'sometimes' ? '2 подхода по 10–12 повторений или 30–40 секунд' : age === 'under18' ? '2 подхода по 10–12 повторений или 30–40 секунд' : '3 подхода по 8–12 повторений или 30–45 секунд';
+  const cardioDose = level === 'beginner' ? '2 интервала по 3 минуты в умеренном темпе' : level === 'sometimes' ? '3 интервала по 4 минуты в умеренно бодром темпе' : '3 интервала по 5 минут в бодром, но контролируемом темпе';
   const available = library.filter((exercise) => {
     const placeOk = !exercise.places || exercise.places.includes(place);
     const ageOk = exercise.ages.includes('any') || exercise.ages.includes(age);
@@ -85,11 +100,17 @@ function renderPlan(data) {
     const selected = [];
     goalGroups[goal].forEach((group) => {
       const options = available.filter((exercise) => exercise.group === group && !selected.includes(exercise));
-      if (options.length && selected.length < 4) selected.push(options[dayIndex % options.length]);
+      if (level === 'regular') options.sort((a, b) => Number(Boolean(b.progressed)) - Number(Boolean(a.progressed)));
+      if (options.length && selected.length < exerciseCount) selected.push(options[dayIndex % options.length]);
     });
-    available.forEach((exercise) => { if (selected.length < 4 && !selected.includes(exercise)) selected.push(exercise); });
-    const list = selected.map((exercise) => `<li><strong>${esc(exercise.name)}</strong><br>${esc(exercise.detail)}<br><span>${esc(reps)}</span></li>`).join('');
-    html += `<article class="session"><h3>${esc(day)} · ${duration} минут</h3><p>Начни с 5 минут спокойной разминки. Затем выполни упражнения:</p>${list ? `<ol class="exercise-list">${list}</ol>` : '<p>Для этих условий пока не нашлось упражнений. Измени ответы в анкете.</p>'}<p>${age === 'under18' ? 'Работай с собственным весом, без максимальных усилий и соревнования на скорость.' : 'Оставляй запас сил и делай паузы между упражнениями.'} Заверши спокойной ходьбой и лёгкой растяжкой.</p></article>`;
+    available.forEach((exercise) => { if (selected.length < exerciseCount && !selected.includes(exercise)) selected.push(exercise); });
+    const list = selected.map((exercise) => `<li><strong>${esc(exercise.name)}</strong><br>${esc(exercise.detail)}<br><span>${esc(exercise.group === 'cardio' ? cardioDose : `${reps} · отдых 60–90 секунд`)}</span></li>`).join('');
+    const effort = age === 'under18'
+      ? 'Выбирай варианты с собственным весом и прекращай подход до потери техники.'
+      : level === 'regular'
+        ? 'Выбирай сопротивление, при котором последние повторения требуют усилия, но выполняются с устойчивой техникой.'
+        : 'Оставляй запас сил и делай паузы между упражнениями.';
+    html += `<article class="session"><h3>${esc(day)} · ${duration} минут</h3><p>Начни с 7 минут динамической разминки. Затем выполни упражнения:</p>${list ? `<ol class="exercise-list">${list}</ol>` : '<p>Для этих условий пока не нашлось упражнений. Измени ответы в анкете.</p>'}<p>${effort} Заверши 5 минутами спокойной ходьбы и лёгкой растяжки.</p></article>`;
   });
   if (chosenDays.length > count) html += `<article class="session summary"><h3>Дни отдыха</h3><p>${chosenDays.length - count} выбранный день оставлен для отдыха с учётом времени и уровня подготовки.</p></article>`;
   if (goal === 'weight' && age === 'under18') html += '<article class="session summary"><h3>О цели</h3><p>Для подростков этот план предлагает общую двигательную активность, а не ограничения питания или контроль веса. Обсуди вопросы веса и здоровья со взрослым и медицинским специалистом.</p></article>';
