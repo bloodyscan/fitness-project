@@ -3,3 +3,22 @@
 .other-equipment{display:block;max-width:320px;margin-top:14px;color:#68736c;font-size:10px;font-weight:600;letter-spacing:.04em}.other-equipment input{display:block;width:100%;margin-top:7px;padding:10px 0;border:0;border-bottom:1px solid #bfc3bb;background:transparent;color:var(--ink);font:500 13px "DM Sans",sans-serif}.equipment .day-options span{width:auto;min-width:42px;padding:0 10px}.equipment .day-options input[value="Ничего"]:checked+span{background:#79564d;border-color:#79564d;color:#fff}
 .exercise-list{margin:12px 0;padding-left:19px;color:#58635a;font-size:12px;line-height:1.65}.exercise-list li{padding-left:3px;margin:0 0 12px}.exercise-list strong{color:var(--ink)}.exercise-list li span{color:#75806f;font-size:11px}
 .inventory-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.inventory-options label{min-width:0}.inventory-options span{width:100%!important;padding:0 8px;white-space:normal;text-align:center;line-height:1.2}.plan-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px}.plan-actions .submit{min-width:250px}.back-link{margin:0}.text-link{display:inline-block;margin-top:14px;color:#53634e;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.plan-actions{align-items:stretch;flex-direction:column}.plan-actions .submit{width:100%;min-width:0}.inventory-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{--ink:#17213d;--muted:#66708c;--paper:#f6f7ff;--green:#c9f05d;--line:#dce1f0;--dark:#172554}
+body{background:linear-gradient(135deg,#f7f5ff 0%,#eff8ff 48%,#fff8ed 100%);color:var(--ink)}
+.topbar{background:#ffffffc9;border-color:#dfe3f2;backdrop-filter:blur(12px)}
+.hero{background:linear-gradient(118deg,#172554 0%,#3430a0 58%,#5637a8 100%)}
+.hero-art{isolation:isolate}.hero-art::before{content:"";position:absolute;inset:2% 2% 0;background:url("assets/runner.png") center/contain no-repeat;mix-blend-mode:multiply;opacity:.5;z-index:-1;transform:scale(1.1)}
+.orb{background:radial-gradient(circle at 35% 35%,#d1f36a,#64d9bd 54%,#6b63e8 100%);opacity:.62}
+.art-card{border-radius:16px;background:linear-gradient(145deg,#fffef7,#e6fff6);box-shadow:0 22px 65px #101a1760}
+.planner,.result{position:relative;isolation:isolate}.planner::after,.plan-page::after{content:"";position:absolute;z-index:-1;right:2%;top:16%;width:min(37vw,370px);height:68%;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:.085;mix-blend-mode:multiply;pointer-events:none}.planner::after{background-image:url("assets/band-row.png")}.plan-page::after{background-image:url("assets/squat.png");top:10%;height:78%}
+.field select{color:#28345a;border-color:#c5cbe4}.field select:focus{border-color:#6455d9}
+.days legend,.field>span{color:#5b6391}.day-options span{border-radius:10px;border-color:#cdd3e9;background:#fff9}.day-options input:checked+span{background:#4039a6;border-color:#4039a6;color:#d9ff74;box-shadow:0 5px 15px #4039a633}
+.notice{border-radius:14px;background:linear-gradient(110deg,#e6f9ff,#eef0ff)}
+.submit{border-radius:11px;background:linear-gradient(105deg,#d9fa68,#a8ef95);box-shadow:0 8px 20px #7bbd4130;transition:transform .18s,box-shadow .18s}.submit:hover{transform:translateY(-2px);box-shadow:0 12px 25px #7bbd4140}
+.reset,.back-link{border-radius:10px;padding:12px 15px;background:#ecebff;color:#4640a0;text-decoration:none}
+.session{border-radius:14px;background:linear-gradient(145deg,#fff,#edf4ff);border-left:4px solid #6b63e8;box-shadow:0 10px 24px #28345a0c}.session:nth-child(3n){border-left-color:#16a88a;background:linear-gradient(145deg,#fff,#eafff8)}.session:nth-child(3n+2){border-left-color:#f39a49;background:linear-gradient(145deg,#fff,#fff3e8)}
+.demo-tag{border-radius:999px;background:#effad5;color:#516c20;border-color:#d5eba2}
+.about{background:linear-gradient(115deg,#ffffffa6,#f3f5ff9c)}
+footer{background:#f0f2ff;border-color:#dce1f0}
+@media(max-width:720px){.hero-art::before{inset:3% 7% 0;opacity:.4}.planner::after,.plan-page::after{right:-2%;top:35%;width:70vw;height:52%;opacity:.055}}
+button{border-radius:11px}.jump{display:inline-flex;align-items:center;padding:14px 18px;border:1px solid #c9f05d;border-radius:11px;background:#c9f05d;color:#17213d;box-shadow:0 8px 20px #c9f05d25}.jump:hover{background:#e2ff8a;border-color:#e2ff8a}.about-link{padding:9px 12px;border:1px solid #dfe3f2;border-radius:10px;background:#fff9}
