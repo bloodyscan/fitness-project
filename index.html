@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a17">
+  <title>Тренерский план — Ильдар Хамидулин</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">Ф</span> ТРЕНЕРСКИЙ ПЛАН</a><a class="about-link" href="#about">О проекте <span>↗</span></a></header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span></span> УЧЕБНЫЙ ПРОЕКТ · 9 «Б» КЛАСС</p><h1>Тренируйся<br>с <em>понятным</em> планом.</h1><p class="intro">Расскажи о своей цели, времени и инвентаре — получи пример плана, который подходит под твои условия.</p><a class="jump" href="#planner">СОСТАВИТЬ ПЛАН <span>↓</span></a></div>
+      <div class="hero-art" aria-label="Иллюстрация к тренировкам"><div class="orb"></div><div class="art-label label-one">01 / ТВОЙ ТЕМП</div><div class="art-label label-two">MOVE WITH PURPOSE</div><div class="art-card"><span>НЕДЕЛЬНЫЙ ФОКУС</span><strong>Сила<br>и выносливость</strong><div class="progress"><i></i></div><small>ПЛАН НАЧИНАЕТСЯ С ТЕБЯ</small></div><div class="art-num">01</div></div>
+    </section>
+    <section class="planner" id="planner">
+      <div class="section-heading"><div><p class="eyebrow">НАСТРОЙКА ПЛАНА</p><h2>С чего начнём?</h2></div><p class="step">ШАГ 01 <span>—</span> 02</p></div>
+      <form id="plan-form">
+        <div class="form-grid">
+          <label class="field"><span>ТВОЯ ЦЕЛЬ</span><select id="goal" required><option value="general">Улучшить общую форму</option><option value="strength">Развить силу</option><option value="endurance">Развить выносливость</option><option value="weight">Похудеть</option><option value="health">Поддерживать здоровье</option><option value="other">Другое / больше двигаться</option></select></label>
+          <label class="field"><span>КАК ЧАСТО ТЫ ЗАНИМАЕШЬСЯ</span><select id="level" required><option value="beginner">Не занимаюсь, хочу начать</option><option value="sometimes">Иногда</option><option value="regular">Регулярно, несколько раз в неделю</option></select></label>
+          <label class="field"><span>ВОЗРАСТНАЯ ГРУППА</span><select id="age"><option value="under18">До 18 лет</option><option value="18-30">18–30 лет</option><option value="31-45">31–45 лет</option><option value="over45">Старше 45 лет</option></select></label>
+          <label class="field"><span>ГДЕ ТЫ ЧАЩЕ ТРЕНИРУЕШЬСЯ</span><select id="place"><option value="home">Дома</option><option value="outdoors">На улице</option><option value="gym">В спортивном зале</option><option value="other">В другом месте</option></select></label>
+          <label class="field"><span>СКОЛЬКО ВРЕМЕНИ В НЕДЕЛЮ</span><select id="weekly-time"><option value="under1">Менее 1 часа</option><option value="1-2">1–2 часа</option><option value="3-4">3–4 часа</option><option value="over4">Более 4 часов</option></select></label>
+          <fieldset class="days equipment"><legend>КАКОЕ ОБОРУДОВАНИЕ ЕСТЬ? МОЖНО ВЫБРАТЬ НЕСКОЛЬКО</legend><div class="day-options"><label><input type="checkbox" name="equipment" value="Турник"><span>ТУРНИК</span></label><label><input type="checkbox" name="equipment" value="Гантели"><span>ГАНТЕЛИ</span></label><label><input type="checkbox" name="equipment" value="Коврик"><span>КОВРИК</span></label><label><input type="checkbox" name="equipment" value="Эспандер"><span>ЭСПАНДЕР</span></label><label><input type="checkbox" name="equipment" value="Другое"><span>ДРУГОЕ</span></label><label><input type="checkbox" name="equipment" value="Ничего"><span>НЕТ ИНВЕНТАРЯ</span></label></div><label class="other-equipment">Если выбрал(а) «Другое»<input id="other-equipment" type="text" maxlength="60" placeholder="Например: штанга"></label></fieldset>
+          <label class="field"><span>ОГРАНИЧЕНИЯ ПО ЗДОРОВЬЮ</span><select id="health"><option value="unsure">Затрудняюсь ответить</option><option value="no">Нет</option><option value="yes">Да</option></select></label>
+          <fieldset class="days"><legend>ВЫБЕРИ ДНИ</legend><div class="day-options"><label><input type="checkbox" name="day" value="Понедельник"><span>ПН</span></label><label><input type="checkbox" name="day" value="Вторник" checked><span>ВТ</span></label><label><input type="checkbox" name="day" value="Среда"><span>СР</span></label><label><input type="checkbox" name="day" value="Четверг"><span>ЧТ</span></label><label><input type="checkbox" name="day" value="Пятница"><span>ПТ</span></label><label><input type="checkbox" name="day" value="Суббота" checked><span>СБ</span></label><label><input type="checkbox" name="day" value="Воскресенье"><span>ВС</span></label></div></fieldset>
+        </div>
+        <div class="notice"><span>i</span><p>Не указывай диагноз или другие личные данные. Если у тебя есть ограничения по здоровью, обсуди тренировки со взрослым и специалистом. При боли или плохом самочувствии остановись.</p></div>
+        <button class="submit" type="submit">ПОКАЗАТЬ ПРИМЕР ПЛАНА <span>↗</span></button>
+      </form>
+    </section>
+    <section class="result" id="result" hidden><div class="section-heading"><div><p class="eyebrow">ТВОЙ ЧЕРНОВИК</p><h2>План на неделю</h2></div><span class="demo-tag">ДЕМО-РЕЖИМ</span></div><p class="result-note">Это демонстрационный пример по правилам интерфейса. ИИ-агент пока не подключён.</p><div id="sessions" class="sessions"></div><button id="reset" class="reset" type="button">ИЗМЕНИТЬ ПАРАМЕТРЫ ↺</button></section>
+    <section class="about" id="about"><div><p class="eyebrow">О ПРОЕКТЕ</p><h2>Технологии<br>для движения.</h2></div><div><p>Проект Хамидулина Ильдара, ученика 9 «Б» класса МОУ ИРМО «СОШ посёлка Молодёжный».</p><p>Опрос помог определить, что сервису нужно спросить о цели, опыте, месте, времени, инвентаре и ограничениях пользователя. Сейчас создаётся первая версия продукта.</p><p class="muted">Учебный проект. План физической активности не является медицинской рекомендацией.</p></div></section>
+  </main>
+  <footer><span>ИЛЬДАР ХАМИДУЛИН · 9 «Б»</span><span>ПРОЕКТНАЯ ДЕЯТЕЛЬНОСТЬ</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
