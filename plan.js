@@ -79,7 +79,7 @@ function renderPlan(data) {
     return placeOk && ageOk && gearOk && exercise.goals.includes(goal);
   });
   const summaryEquipment = equipment.length ? equipment.join(', ') : 'без специального инвентаря';
-  let html = `<article class="session summary"><h3>Как составлен план</h3><p>Цель: ${esc(labels.goal[goal] || labels.goal.general)}. Возраст: ${esc(labels.age[age] || labels.age.under18)}. Место: ${esc(labels.place[place] || labels.place.home)}. Уровень: ${esc(labels.level[level] || labels.level.beginner)}. Инвентарь: ${esc(summaryEquipment)}. Алгоритм выбрал ${count} занятия примерно по ${duration} минут.</p></article>`;
+  let html = `<article class="session summary plan-guide"><h3>Параметры и безопасность</h3><p>Цель: ${esc(labels.goal[goal] || labels.goal.general)}. Возраст: ${esc(labels.age[age] || labels.age.under18)}. Место: ${esc(labels.place[place] || labels.place.home)}. Уровень: ${esc(labels.level[level] || labels.level.beginner)}. Инвентарь: ${esc(summaryEquipment)}. Алгоритм выбрал ${count} занятия примерно по ${duration} минут.</p><p>Это общий учебный план. Двигайся без боли, рывков и максимальных усилий. Если стало плохо или появилась боль, остановись и обратись к взрослому.</p></article>`;
   days.forEach((day, dayIndex) => {
     const selected = [];
     goalGroups[goal].forEach((group) => {
@@ -92,7 +92,6 @@ function renderPlan(data) {
   });
   if (chosenDays.length > count) html += `<article class="session summary"><h3>Дни отдыха</h3><p>${chosenDays.length - count} выбранный день оставлен для отдыха с учётом времени и уровня подготовки.</p></article>`;
   if (goal === 'weight' && age === 'under18') html += '<article class="session summary"><h3>О цели</h3><p>Для подростков этот план предлагает общую двигательную активность, а не ограничения питания или контроль веса. Обсуди вопросы веса и здоровья со взрослым и медицинским специалистом.</p></article>';
-  html += '<article class="session summary"><h3>Правила безопасности</h3><p>Это общий учебный план. Двигайся без боли, рывков и максимальных усилий. Если стало плохо или появилась боль, остановись и обратись к взрослому.</p></article>';
   sessions.innerHTML = html;
   resultNote.textContent = `План собран локальным алгоритмом из базы проекта: найдено ${available.length} подходящих упражнений. Ответы не отправляются на сервер.`;
 }
