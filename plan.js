@@ -79,7 +79,8 @@ function renderPlan(data) {
     return placeOk && ageOk && gearOk && exercise.goals.includes(goal);
   });
   const summaryEquipment = equipment.length ? equipment.join(', ') : 'без специального инвентаря';
-  let html = `<article class="session summary plan-guide"><h3>Параметры и безопасность</h3><p>Цель: ${esc(labels.goal[goal] || labels.goal.general)}. Возраст: ${esc(labels.age[age] || labels.age.under18)}. Место: ${esc(labels.place[place] || labels.place.home)}. Уровень: ${esc(labels.level[level] || labels.level.beginner)}. Инвентарь: ${esc(summaryEquipment)}. Алгоритм выбрал ${count} занятия примерно по ${duration} минут.</p><p>Это общий учебный план. Двигайся без боли, рывков и максимальных усилий. Если стало плохо или появилась боль, остановись и обратись к взрослому.</p></article>`;
+  let html = `<article class="session summary plan-guide"><h3>Как составлен план</h3><p>Цель: ${esc(labels.goal[goal] || labels.goal.general)}. Возраст: ${esc(labels.age[age] || labels.age.under18)}. Место: ${esc(labels.place[place] || labels.place.home)}. Уровень: ${esc(labels.level[level] || labels.level.beginner)}. Инвентарь: ${esc(summaryEquipment)}. Алгоритм выбрал ${count} занятия примерно по ${duration} минут.</p></article>`;
+  html += '<article class="session summary safety-guide"><h3>Правила безопасности</h3><p>Двигайся без боли и рывков, оставляй запас сил. При боли или плохом самочувствии остановись и обратись к взрослому.</p></article>';
   days.forEach((day, dayIndex) => {
     const selected = [];
     goalGroups[goal].forEach((group) => {
@@ -108,7 +109,7 @@ try {
 }
 
 document.querySelector('#download-plan').addEventListener('click', () => {
-  const text = `Интерактивный фитнес-инструктор — план на неделю\n\n${sessions.innerText}\n\nСоставлено локальным алгоритмом. Это учебный план, а не медицинская рекомендация. При боли или плохом самочувствии остановись и обратись к взрослому.`;
+  const text = `Интерактивный фитнес-инструктор — план на неделю\n\n${sessions.innerText}\n\nСоставлено локальным алгоритмом. Это учебный план, а не медицинская рекомендация.`;
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
